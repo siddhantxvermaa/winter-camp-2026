@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Winter Winning Camp 2026 — UID Dossier &amp; All-Groups Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='28' fill='white'%3ECU%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn" title="Return to home">
+        <div class="brand-badge">CU · DCPD</div>
+        <div class="brand-text">
+          <h1>Winter Camp 2026 <span class="muted-tag">UID &amp; Groups</span></h1>
+          <p class="brand-sub">AY 2026–27 · Batch 2028 PO · 13 Source Documents</p>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Portal View Mode">
+        <button id="modeLookupBtn" class="mode-btn active" type="button" data-mode="lookup">UID Dossier</button>
+        <button id="modeGroupsBtn" class="mode-btn" type="button" data-mode="groups">All Groups</button>
+      </div>
+
+      <div class="search-wrap" role="search">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            id="uidInput"
+            type="text"
+            placeholder="Search UID (24BDA70095), Name, or Group (G14)..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search by UID, Name, or Group"
+          />
+          <button id="clearBtn" class="icon-btn hidden" type="button" title="Clear search" aria-label="Clear search">✕</button>
+          <kbd class="kbd-hint" title="Press / to focus">/</kbd>
+          <button id="lookupBtn" class="btn-primary" type="button">Lookup</button>
+        </div>
+        <div id="autocompleteMenu" class="autocomplete-menu hidden" role="listbox"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn-ghost" type="button" title="Toggle Dark/Light Glass Theme">🌙</button>
+        <button id="printBtn" class="btn-ghost hidden" type="button" title="Print Dossier">🖨️ Print</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Empty / Welcome State -->
+    <section id="welcomeState" class="welcome-state">
+      <div class="hero-card">
+        <div class="hero-eyebrow">Precision Camp Lookup · 3,896 UIDs · 297 Camp &amp; Exam Groups</div>
+        <h2>Every minute detail by UID — or explore every camp group.</h2>
+        <p class="hero-desc">
+          Unified across <strong>WWC-B1</strong> Group Schedule, <strong>WWC-B2</strong> Master List &amp; AMCAT-2 Scores,
+          <strong>WWC-B3 &amp; B4</strong> Inter-Branch Mock GD Plans, <strong>WWC-B5 &amp; B6</strong> CEA Seating Plans,
+          <strong>WWC-B7/Notice 234</strong> &amp; <strong>WWC-B8</strong> SAB Tool Guide, <strong>WWC-B9 &amp; B10</strong> Lecture Plans &amp; Books,
+          <strong>WWC-B11</strong> Evening CUCAT Manual, <strong>WWC-2026-Student Master</strong> Technical Batches, and the <strong>TPP Student Handbook</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <button id="openExplorerCta" class="btn-primary" type="button">Browse All Groups (G1–G113, GD, Tech &amp; CEA)</button>
+        </div>
+
+        <div class="sample-section">
+          <div class="sample-label">Try sample UIDs across every camp track:</div>
+          <div id="sampleChips" class="sample-chips"></div>
+        </div>
+      </div>
+
+      <div id="campStatsGrid" class="stats-grid"></div>
+    </section>
+
+    <!-- Not Found State -->
+    <section id="notFoundState" class="not-found-card hidden">
+      <div class="not-found-icon">🔎</div>
+      <h3>No exact match for "<span id="notFoundQuery"></span>"</h3>
+      <p>Check the UID spelling (e.g. <code>24BDA70095</code>, <code>24BAM10003</code>, <code>24BCS10430</code>) or search in the All Groups Explorer.</p>
+      <div id="fuzzySuggestions" class="sample-chips" style="justify-content:center;margin-top:12px;"></div>
+    </section>
+
+    <!-- Active UID Dossier -->
+    <section id="dossierView" class="dossier hidden">
+      <div id="identityBanner" class="identity-banner"></div>
+      <div id="alertsStrip" class="alerts-strip"></div>
+
+      <div class="tabs-bar">
+        <nav class="tabs-list" id="tabsList" role="tablist">
+          <button class="tab-btn active" data-tab="overview" role="tab">Overview &amp; Day Planner</button>
+          <button class="tab-btn" data-tab="gd" role="tab">Mock GD &amp; Peers</button>
+          <button class="tab-btn" data-tab="cea" role="tab">CEA-AON &amp; SAB Guide</button>
+          <button class="tab-btn" data-tab="aptitude" role="tab">Aptitude Plan</button>
+          <button class="tab-btn" data-tab="softskills" role="tab">Soft Skills Plan</button>
+          <button class="tab-btn" data-tab="cucat" role="tab">CUCAT, Remedial &amp; Events</button>
+          <button class="tab-btn" data-tab="cohort" role="tab">Cohort &amp; Technical</button>
+          <button class="tab-btn" data-tab="policies" role="tab">Policies &amp; Dress Code</button>
+        </nav>
+        <button id="expandAllBtn" class="btn-outline-sm" type="button" title="Show all sections on one page">
+          ▤ Show All Sections
+        </button>
+      </div>
+
+      <div id="tabPanels" class="tab-panels">
+        <div id="panel-overview" class="tab-panel active"></div>
+        <div id="panel-gd" class="tab-panel"></div>
+        <div id="panel-cea" class="tab-panel"></div>
+        <div id="panel-aptitude" class="tab-panel"></div>
+        <div id="panel-softskills" class="tab-panel"></div>
+        <div id="panel-cucat" class="tab-panel"></div>
+        <div id="panel-cohort" class="tab-panel"></div>
+        <div id="panel-policies" class="tab-panel"></div>
+      </div>
+    </section>
+
+    <!-- All Groups Directory / Explorer -->
+    <section id="groupsExplorerView" class="hidden"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>DCPD Winter Winning Camp 2026 Lookup · Audited directly from official PDF &amp; Excel schedules</span>
+      <span id="footerMeta"></span>
+    </div>
+  </footer>
+
+  <script src="data/camp_data.js"></script>
+  <script src="js/renderers.js"></script>
+  <script src="js/group_explorer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
